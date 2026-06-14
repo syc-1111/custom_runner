@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block title %}订单大厅{% endblock %}
+{% block content %}
+<section class="hero">
+  <div>
+    <span class="eyebrow">CUSTOM ERRAND</span>
+    <h1>有事尽管说，校园内帮你跑</h1>
+    <p>发布个性化任务，清楚描述取送地址、报酬与截止时间。</p>
+  </div>
+  <a class="button" href="{{ url_for('orders.create_order_page') }}">发布自定义需求</a>
+</section>
+
+<div class="filters">
+  <a class="{{ 'active' if not active_status }}" href="{{ url_for('orders.index') }}">全部</a>
+  {% for key, label in status_labels.items() %}
+    <a class="{{ 'active' if active_status == key }}" href="{{ url_for('orders.index', status=key) }}">{{ label }}</a>
+  {% endfor %}
+</div>
+
+<section class="grid">
+  {% for order in orders %}
+  <article class="card">
+    <div class="card-head">
+      <span class="status {{ order.status }}">{{ status_labels[order.status] }}</span>
+      <span class="reward">¥{{ order.reward }}</span>
+    </div>
+    <h2>{{ order.title }}</h2>
+    <p class="description">{{ order.description }}</p>
+    <dl>
+      <div><dt>取</dt><dd>{{ order.pickup_address }}</dd></div>
+      <div><dt>送</dt><dd>{{ order.delivery_address }}</dd></div>
+      <div><dt>截止</dt><dd>{{ order.deadline }}</dd></div>
+    </dl>
+    <a class="text-link" href="{{ url_for('orders.order_detail', order_id=order.id) }}">查看订单 →</a>
+  </article>
+  {% else %}
+  <div class="empty">目前没有符合条件的订单。</div>
+  {% endfor %}
+</section>
+{% endblock %}
+
